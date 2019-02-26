@@ -1,0 +1,1 @@
+Welcome to the wiki of the Discord interactive help repository.
