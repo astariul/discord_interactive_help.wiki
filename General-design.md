@@ -26,6 +26,15 @@ We also add the idea of "root", so the user can come back to the beginning easil
 
 ## Dynamic content with callbacks
 
+Our system is cool, but our system is static.
+
+We want to make it more dynamic. For example, let's say we want to display a page with the user's name and role in it.
+We are gonna need callbacks !
+
+![](https://user-images.githubusercontent.com/22237185/58009134-bf4e5180-7b28-11e9-9fd4-f5652e37fa79.png)
+
+As we can see, callbacks need to be called "in-between" 2 pages, allowing the callback to modify the content of the next page dynamically.
+
 ## More input from the user !
 
 ## Multiple-choice links
