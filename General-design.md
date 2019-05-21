@@ -37,4 +37,8 @@ As we can see, callbacks need to be called "in-between" 2 pages, allowing the ca
 
 ## More input from the user !
 
+Now we have a help system with the possibility to display dynamic content through callbacks. That's great, but let's not stop here !
+
+Our system allow the user to naviguate through pages using choices (Page 2 or Page 3 for example).
+
 ## Multiple-choice links
