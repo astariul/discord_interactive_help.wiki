@@ -37,8 +37,22 @@ As we can see, callbacks need to be called "in-between" 2 pages, allowing the ca
 
 ## More input from the user !
 
-Now we have a help system with the possibility to display dynamic content through callbacks. That's great, but let's not stop here !
+Our system allow the user to navigate through pages using choices (Page 2 or Page 3 for example). But to add better content, we need to get more than a choice : we need words.
 
-Our system allow the user to naviguate through pages using choices (Page 2 or Page 3 for example).
+A good example is a database search. Let's say we want to make a page where the user can search the name of a guild, and the page displayed will show information about that guild.
+
+So we need a special link between pages that instead of waiting for the user's reaction, will wait for the user's input.
+
+![](https://user-images.githubusercontent.com/22237185/58074754-f849fd00-7be0-11e9-91a1-3ee04f373ea3.png)
+
+Like other links, after the user input something, callbacks can be called to change the next page dynamically.
 
 ## Multiple-choice links
+
+Changing the next page dynamically is ok if we simply need to change 1 page. But it's awkward to do in the case where we want to change the _path_ of the tree.
+
+To make the architecture more flexible, we associate to each link several pages, and callbacks (based on some information stored in database for example) can choose which page will be displayed.
+
+![](https://user-images.githubusercontent.com/22237185/58142649-f3d62080-7c82-11e9-922e-2f7c0584c648.png)
+
+In this example, user will choose between page 2 and page 3, and the callback will either redirect him to page 2-1 or page 2-2, which are different and lead to different part of the help system.
