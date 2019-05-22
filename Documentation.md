@@ -11,7 +11,7 @@ Never hesitate to take a look at the code in case of confusion ! 😉
 
 ---
 
-### `Page`
+## `Page`
 
 Class representing a page of the help system. A page is displayed to the user, and the user can navigate through pages using reactions or messages.
 
@@ -29,7 +29,7 @@ Class representing a page of the help system. A page is displayed to the user, a
 
 ---
 
-**Methods :**
+#### `__init__(msg='', sep='\n\n', links_sep='\n')`
 
 ```python
 __init__(msg='', sep='\n\n', links_sep='\n')
