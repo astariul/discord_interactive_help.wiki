@@ -1,15 +1,11 @@
 Never hesitate to take a look at the code in case of confusion ! 😉
 
----
-
 * [Page](#Page)
 * [Link](#Link)
   * [ReactLink](#ReactLink)
   * [MsgLink](#MsgLink)
   * [RootLink](#RootLink)
 * [Help](#Help)
-
----
 
 ## `Page`
 
@@ -27,7 +23,7 @@ Class representing a page of the help system. A page is displayed to the user, a
 |`sep`|`str`| String used to separate the message and the links description. Used only for formatting messages to send to user. |
 |`links_sep`|`str`| String used to separate each link description. Used only for formatting messages to send to user. |
 
----
+&nbsp;
 
 ##### `Page()`
 
@@ -42,8 +38,6 @@ Constructor. All links are set to `None` or empty list.
 |`msg`|`str`|`''`| Message to send to user when displaying this page. |
 |`sep`|`str`|`'\n\n'`| String used to separate the message and the links description while formatting the message to send. |
 |`links_sep`|`str`|`'\n'`| String used to separate each links description while formatting the message to send. |
-
-&nbsp;
 
 &nbsp;
 
@@ -70,8 +64,6 @@ This method is used to construct the tree.
 **Throws :**
 - `IndexError` : Only the 9 first links are provided with default reactions (digit 1 ~ 9). If you try to create more link with default reaction, this exception will be thrown.
 - `ValueError` : The number of parent reactions given does not match the number of child pages.
-
-&nbsp;
 
 &nbsp;
 
