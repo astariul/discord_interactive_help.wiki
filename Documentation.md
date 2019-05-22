@@ -29,7 +29,7 @@ Class representing a page of the help system. A page is displayed to the user, a
 
 ---
 
-#### `__init__(msg='', sep='\n\n', links_sep='\n')`
+##### `__init__(msg='', sep='\n\n', links_sep='\n')`
 
 ```python
 __init__(msg='', sep='\n\n', links_sep='\n')
