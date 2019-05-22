@@ -1,11 +1,14 @@
 Never hesitate to take a look at the code in case of confusion ! 😉
 
-* [Page](#Page)
-* [Link](#Link)
-  * [ReactLink](#ReactLink)
-  * [MsgLink](#MsgLink)
-  * [RootLink](#RootLink)
-* [Help](#Help)
+- [Page](#Page)
+  - [Attributes](#Attributes)
+  - [Constructor](#)
+  - [link()](#)
+- [Link](#Link)
+- [ReactLink](#ReactLink)
+- [MsgLink](#MsgLink)
+- [RootLink](#RootLink)
+- [Help](#Help)
 
 ## `Page`
 
