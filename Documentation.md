@@ -16,6 +16,7 @@ Never hesitate to take a look at the code in case of confusion ! 😉
 Class representing a page of the help system. A page is displayed to the user, and the user can navigate through pages using reactions or messages.
 
 **Attributes :**
+
 |Name|Type|Description|
 |:--:|:--:|---------|
 |`msg`|`str`| Message to send to the user when displaying the page. |
