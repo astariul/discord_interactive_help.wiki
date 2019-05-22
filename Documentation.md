@@ -2,7 +2,7 @@ Never hesitate to take a look at the code in case of confusion ! 😉
 
 - [Page](#Page)
   - [Attributes](#Attributes)
-  - [Constructor](#)
+  - [Constructor](#page-1)
   - [link()](#)
 - [Link](#Link)
 - [ReactLink](#ReactLink)
