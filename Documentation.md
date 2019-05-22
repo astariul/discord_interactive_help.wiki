@@ -27,11 +27,11 @@ Class representing a page of the help system. A page is displayed to the user, a
 
 ##### `Page()`
 
+Constructor. All links are set to `None` or empty list.
+
 ```python
 __init__(msg='', sep='\n\n', links_sep='\n')
 ```
-
-Constructor. All links are set to `None` or empty list.
 
 |Argument|Type|Default|Description|
 |:------:|:--:|:-----:|-----------|
@@ -43,12 +43,12 @@ Constructor. All links are set to `None` or empty list.
 
 ##### `link()`
 
+Create a link between the current page and the given page(s). 
+This method is used to construct the tree. 
+
 ```python
 link(pages, reaction=None, description=None, callbacks=[], user_input=False, is_parent=True, parent_reaction='🔙')
 ```
-
-Create a link between the current page and the given page(s). 
-This method is used to construct the tree. 
 
 |Argument|Type|Default|Description|
 |:------:|:--:|:-----:|-----------|
@@ -66,7 +66,3 @@ This method is used to construct the tree.
 - `ValueError` : The number of parent reactions given does not match the number of child pages.
 
 &nbsp;
-
-```python
-link(pages, reaction=None, description=None, callbacks=[], user_input=False, is_parent=True, parent_reaction='🔙')
-```
