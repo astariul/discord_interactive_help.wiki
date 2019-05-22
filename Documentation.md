@@ -29,6 +29,7 @@ Class representing a page of the help system. A page is displayed to the user, a
 **Methods :**
 
 * `Page(msg='', sep='\n\n', links_sep='\n')` :
+
 |Argument|Type|Default|Description|
 |:------:|:--:|:-----:|-----------|
 |`msg`|`str`|`''`| Message to send to user when displaying this page. |
