@@ -2,13 +2,21 @@ Before diving into the code, let's understand the high level idea.
 
 # What we want
 
+We want a more user-friendly way to interact with Discord bot than the basic command line. 
 
+In order to do this, we follow the already existing idea of creating a extra-simplified UI with the reactions of Discord, as shown in the GIF of the [README](https://github.com/astariul/discord_interactive_help/blob/master/README.md).
+
+**We simply want to completely erase the use of command lines.**
+
+In order to do this, reactions are not sufficient. We also need to retrieve the input of the user, display different page depending on the user and its input, etc...
 
 # Representation
 
 ## Basic idea
 
-A help system is a tree, where each node represent a page of the help, that the user can visualize.
+We call this need a **Help system**. The basic idea is that we need several pages, and a way to allow the user to navigate through the pages.
+
+We are going to use a tree, where each node represent a page of the help, that the user can visualize.
 
 Each page is linked to several child pages. Depending on the choice of the user, the next page is displayed to him.
 
