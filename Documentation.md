@@ -29,7 +29,7 @@ Class representing a page of the help system. A page is displayed to the user, a
 
 ---
 
-###### `__init__(msg='', sep='\n\n', links_sep='\n')`
+##### `Page()`
 
 ```python
 __init__(msg='', sep='\n\n', links_sep='\n')
@@ -47,7 +47,7 @@ Constructor. All links are set to `None` or empty list.
 
 &nbsp;
 
-##### `link(pages, reaction=None, description=None, callbacks=[], user_input=False, is_parent=True, parent_reaction='🔙')`
+##### `link()`
 
 ```python
 link(pages, reaction=None, description=None, callbacks=[], user_input=False, is_parent=True, parent_reaction='🔙')
