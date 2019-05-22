@@ -29,11 +29,11 @@ Class representing a page of the help system. A page is displayed to the user, a
 **Methods :**
 
 * `Page(msg='', sep='\n\n', links_sep='\n')` :
-  |Argument|Type|Default|Description|
-  |:------:|:--:|:-----:|-----------|
-  |`msg`|`str`|`''`| Message to send to user when displaying this page. |
-  |`sep`|`str`|`'\n\n'`| String used to separate the message and the links description while formatting the message to send. |
-  |`links_sep`|`str`|`'\n'`| String used to separate each links description while formatting the message to send. |
+|Argument|Type|Default|Description|
+|:------:|:--:|:-----:|-----------|
+|`msg`|`str`|`''`| Message to send to user when displaying this page. |
+|`sep`|`str`|`'\n\n'`| String used to separate the message and the links description while formatting the message to send. |
+|`links_sep`|`str`|`'\n'`| String used to separate each links description while formatting the message to send. |
 
   Constructor.
 * `link(pages)`
