@@ -31,7 +31,7 @@ Class representing a page of the help system. A page is displayed to the user, a
 
 **Methods :**
 
-```python
+#### ```python
 __init__(msg='', sep='\n\n', links_sep='\n')
 ```
 
