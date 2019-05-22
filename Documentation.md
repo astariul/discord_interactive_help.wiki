@@ -31,7 +31,11 @@ Class representing a page of the help system. A page is displayed to the user, a
 
 **Methods :**
 
-`__init__(msg='', sep='\n\n', links_sep='\n')` :
+```python
+__init__(msg='', sep='\n\n', links_sep='\n')
+```
+
+Constructor. All links are set to `None` or empty list.
 
 |Argument|Type|Default|Description|
 |:------:|:--:|:-----:|-----------|
@@ -39,10 +43,15 @@ Class representing a page of the help system. A page is displayed to the user, a
 |`sep`|`str`|`'\n\n'`| String used to separate the message and the links description while formatting the message to send. |
 |`links_sep`|`str`|`'\n'`| String used to separate each links description while formatting the message to send. |
 
-Constructor. All links are set to `None` or empty list.
-
-`link(pages, reaction=None, )`
-
 ```python
-link(pages, reaction=None, )
+link(pages, reaction=None, description=None, callbacks=[], user_input=False, is_parent=True, parent_reaction='🔙')
 ```
+
+Create a link between the current page and the given page(s). 
+This method is used to construct the tree. 
+
+|Argument|Type|Default|Description|
+|:------:|:--:|:-----:|-----------|
+|`pages`|`list` of `Page` or `Page`|  | Pages to associate to this link. |
+|`sep`|`str`|`'\n\n'`| String used to separate the message and the links description while formatting the message to send. |
+|`links_sep`|`str`|`'\n'`| String used to separate each links description while formatting the message to send. |
