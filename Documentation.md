@@ -27,9 +27,11 @@ Class representing a page of the help system. A page is displayed to the user, a
 |`sep`|`str`| String used to separate the message and the links description. Used only for formatting messages to send to user. |
 |`links_sep`|`str`| String used to separate each link description. Used only for formatting messages to send to user. |
 
+---
+
 **Methods :**
 
-* `Page(msg='', sep='\n\n', links_sep='\n')` :
+`__init__(msg='', sep='\n\n', links_sep='\n')` :
 
 |Argument|Type|Default|Description|
 |:------:|:--:|:-----:|-----------|
@@ -37,5 +39,8 @@ Class representing a page of the help system. A page is displayed to the user, a
 |`sep`|`str`|`'\n\n'`| String used to separate the message and the links description while formatting the message to send. |
 |`links_sep`|`str`|`'\n'`| String used to separate each links description while formatting the message to send. |
 
-  Constructor.
+Constructor.
+
+---
+
 * `link(pages)`
