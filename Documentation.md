@@ -39,8 +39,10 @@ Class representing a page of the help system. A page is displayed to the user, a
 |`sep`|`str`|`'\n\n'`| String used to separate the message and the links description while formatting the message to send. |
 |`links_sep`|`str`|`'\n'`| String used to separate each links description while formatting the message to send. |
 
-Constructor.
+Constructor. All links are set to `None` or empty list.
 
----
+`link(pages, reaction=None, )`
 
-* `link(pages)`
+```python
+link(pages, reaction=None, )
+```
