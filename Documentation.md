@@ -12,7 +12,7 @@ Never hesitate to take a look at the code in case of confusion ! 😉
 - [RootLink](#RootLink)
 - [Help](#Help)
 
----
+&nbsp;
 
 ## `Page`
 
