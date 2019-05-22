@@ -57,5 +57,22 @@ This method is used to construct the tree.
 |Argument|Type|Default|Description|
 |:------:|:--:|:-----:|-----------|
 |`pages`|`list of Page` or `Page`|  | Pages to associate to this link. |
-|`sep`|`str`|`'\n\n'`| String used to separate the message and the links description while formatting the message to send. |
-|`links_sep`|`str`|`'\n'`| String used to separate each links description while formatting the message to send. |
+|`reaction`|`str`|`None`| Reaction emoji needed by the user to take that link. If `None` is given, use a default reaction (digits 1 ~ 9). |
+|`description`|`str`|`None`| Description of the link, to explain to user where this link will bring him. |
+|`callbacks`|`list`|`[]`| List of functions to call when taking this link. |
+|`user_input`|`bool`|`False`| Boolean indicating if this is a MsgLink. If `True`, a `MsgLink` is created, ignoring the `reaction` parameter. |
+|`is_parent`|`bool`|`True`| Boolean indicating if the current page should be the parent of the linked pages. If `True` a link will be created between `pages` to the current page as a parent link. |
+|`parent_reaction`|`str` or `list of str`|`🔙`| Emoji to use for the pages to go back to their parent : the current page. Used only if `is_parent` is `True`. Please use this only for advanced customization. To go even further, you specify a list of string, where each string is the emoji to use for each page of the list of pages given. |
+
+
+**Throws :**
+- `IndexError` : Only the 9 first links are provided with default reactions (digit 1 ~ 9). If you try to create more link with default reaction, this exception will be thrown.
+- `ValueError` : The number of parent reactions given does not match the number of child pages.
+
+&nbsp;
+
+&nbsp;
+
+```python
+link(pages, reaction=None, description=None, callbacks=[], user_input=False, is_parent=True, parent_reaction='🔙')
+```
