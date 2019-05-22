@@ -1,5 +1,7 @@
 Never hesitate to take a look at the code in case of confusion ! 😉
 
+&nbsp;
+
 - [Page](#Page)
   - [Attributes](#Attributes)
   - [Constructor](#page-1)
@@ -9,6 +11,8 @@ Never hesitate to take a look at the code in case of confusion ! 😉
 - [MsgLink](#MsgLink)
 - [RootLink](#RootLink)
 - [Help](#Help)
+
+---
 
 ## `Page`
 
