@@ -1,5 +1,9 @@
 Before diving into the code, let's understand the high level idea.
 
+# What we want
+
+
+
 # Representation
 
 ## Basic idea
@@ -56,3 +60,25 @@ To make the architecture more flexible, we associate to each link several pages,
 ![](https://user-images.githubusercontent.com/22237185/58142649-f3d62080-7c82-11e9-922e-2f7c0584c648.png)
 
 In this example, user will choose between page 2 and page 3, and the callback will either redirect him to page 2-1 or page 2-2, which are different and lead to different part of the help system.
+
+## The first page is like any other page
+
+The first page of the help should be like any other page : possibility to run callbacks before displaying it, possibility to choose between several first page depending on the callbacks.
+
+![](https://user-images.githubusercontent.com/22237185/58143503-ff771680-7c85-11e9-87a5-dc3d25d95f54.png)
+
+# Implementation
+
+About implementation, nothing complicated.
+
+We just need 2 objects to represent the tree : `Page` and `Link`.
+
+And we need one object to take care of all the technical stuff, roaming the tree, waiting for user's input, displaying page, etc... : `Help`.
+
+---
+
+About `Link` object, we are also going to make several subclasses :
+
+* `ReactLink` : A `Link` where the user have to react (through Discord reactions).
+* `MsgLink` : A `Link` where the user have to input a message.
+* `RootLink` : A special `Link`, used at the beginning of the tree.
