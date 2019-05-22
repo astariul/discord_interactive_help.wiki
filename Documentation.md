@@ -1,4 +1,4 @@
-Never hesitate to take a look at the code in case of confusion ! 😉
+Never hesitate to take a look at the sources in case of confusion ! 😉
 
 &nbsp;
 
