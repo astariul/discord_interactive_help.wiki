@@ -20,7 +20,7 @@ Class representing a page of the help system. A page is displayed to the user, a
 |Name|Type|Description|
 |:--:|:--:|---------|
 |`msg`|`str`| Message to send to the user when displaying the page. |
-|`links`|`list` of `Link`| List of links associated to this page. These are the possible path to navigate to another page. |
+|`links`|`list of Link`| List of links associated to this page. These are the possible path to navigate to another page. |
 |`msg_link`|`MsgLink`| `MsgLink` if there is one. It's not part of the link list because there can't be several MsgLink associated to a given page. |
 |`parent`|`Link`| Link to the parent page. |
 |`root`|`Link`| Link to the root page. |
@@ -56,6 +56,6 @@ This method is used to construct the tree.
 
 |Argument|Type|Default|Description|
 |:------:|:--:|:-----:|-----------|
-|`pages`|`list` of `Page` or `Page`|  | Pages to associate to this link. |
+|`pages`|`list of Page` or `Page`|  | Pages to associate to this link. |
 |`sep`|`str`|`'\n\n'`| String used to separate the message and the links description while formatting the message to send. |
 |`links_sep`|`str`|`'\n'`| String used to separate each links description while formatting the message to send. |
