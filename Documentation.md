@@ -270,6 +270,8 @@ Subclass of Link.
 |`callbacks`|`list`| List of functions to call when taking this link. |
 |`path`|`int`| Which child page will be displayed. Default to 0 (the first Page of the list). |
 
+&nbsp;
+
 ##### `MsgLink()`
 
 Constructor. Create a MsgLink.
@@ -299,6 +301,8 @@ Subclass of Link.
 |`description`|`str`| Descripton of this link, to explain to user the effect of this link. |
 |`callbacks`|`list`| List of functions to call when taking this link. |
 |`path`|`int`| Which child page will be displayed. Default to 0 (the first Page of the list). |
+
+&nbsp;
 
 ##### `RootLink()`
 
