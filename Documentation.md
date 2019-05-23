@@ -167,3 +167,55 @@ next_link(reaction=None)
 
 **Returns :**
 - `Link` : The next Link to display, based on the reaction of the user, or `None` if the choice of the user is not valid.
+
+&nbsp;
+
+## `Link`
+
+Base class representing all type of link. 
+Links are the branches of the help tree.
+All links can have callbacks, and a description. Links also have a list of child pages. 
+
+Most of the time, we want a simple link, so the link have a single child, which is displayed if the link is taken.
+But sometimes we want something more complex, displaying different pages depending on the callbacks. It's multiple choices link. In that case, a link can have several child pages.
+
+By default, if callbacks don't change this behavior, the first page of the list is selected.
+
+#### Attributes
+
+|Name|Type|Description|
+|:--:|:--:|---------|
+|`pages`|`list of Page`| List of pages associated to this link. |
+|`description`|`str`| Descripton of this link, to explain to user the effect of this link. |
+|`callbacks`|`list`| List of functions to call when taking this link. |
+|`path`|`int`| Which child page will be displayed. Default to 0 (the first Page of the list). |
+
+&nbsp;
+
+##### `Link()`
+
+Constructor. Create a Link. Default path is 0.
+
+```python
+__init__(pages, description=None, callbacks=[])
+```
+
+|Argument|Type|Default|Description|
+|:------:|:--:|:-----:|-----------|
+|`pages`|`list of Page` or `Page`|**Required**| List of pages associated to this link. If a single Page is given, it will create the list for you. |
+|`description`|`str`|`None`| Description of this link, to explain to user the effect of this link. |
+|`callbacks`|`list`|`[]`| List of functions to call when taking this link. |
+
+&nbsp;
+
+##### `page()`
+
+Method called by the Help, after calling the callbacks. 
+So the path was updated (or not) to select the right page, and this method return the appropriate page.
+
+```python
+page()
+```
+
+**Returns :**
+- `Page` : The page selected by callbacks (or default choice).
