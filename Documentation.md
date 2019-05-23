@@ -65,7 +65,7 @@ link(pages, reaction=None, description=None, callbacks=[], user_input=False, is_
 |`callbacks`|`list`|`[]`| List of functions to call when taking this link. |
 |`user_input`|`bool`|`False`| Boolean indicating if this is a MsgLink. If `True`, a `MsgLink` is created, ignoring the `reaction` parameter. |
 |`is_parent`|`bool`|`True`| Boolean indicating if the current page should be the parent of the linked pages. If `True` a link will be created between `pages` to the current page as a parent link. |
-|`parent_reaction`|`str` or `list of str`|`🔙`| Emoji to use for the pages to go back to their parent : the current page. Used only if `is_parent` is `True`. Please use this only for advanced customization. To go even further, you specify a list of string, where each string is the emoji to use for each page of the list of pages given. |
+|`parent_reaction`|`str` or `list of str`|`🔙`| Emoji to use for the pages to go back to their parent : the current page. Used only if `is_parent` is `True`. Please use this only for advanced customization. To go even further, you can specify a list of string, where each string is the emoji to use for each page of the list of pages given. |
 
 
 **Throws :**
@@ -73,3 +73,96 @@ link(pages, reaction=None, description=None, callbacks=[], user_input=False, is_
 - `ValueError` : The number of parent reactions given does not match the number of child pages.
 
 &nbsp;
+
+##### `parent_of()`
+
+Link a list of pages to the current page as a parent.
+This method is used to construct the tree, in order to set specific parent for some pages.
+
+```python
+parent_of(pages, parent_reaction='🔙')
+```
+
+|Argument|Type|Default|Description|
+|:------:|:--:|:-----:|-----------|
+|`pages`|`list of Page` or `Page`|  | Given pages will have the current page as a parent. |
+|`parent_reaction`|`str` or `list of str`|`🔙`| Emoji to use for the pages to go back to their parent : the current page. Please use this only for advanced customization. To go even further, you can specify a list of string, where each string is the emoji to use for each page of the list of pages given. |
+
+**Throws :**
+- `ValueError` : The number of parent reactions given does not match the number of child pages.
+
+&nbsp;
+
+##### `root_of()`
+
+Link a list of pages to the current page as root.
+This method is used to construct the tree, in order to set the root for some pages.
+
+```python
+root_of(pages, parent_reaction='🔝')
+```
+
+|Argument|Type|Default|Description|
+|:------:|:--:|:-----:|-----------|
+|`pages`|`list of Page` or `Page`|  | Given pages will have the current page as root. |
+|`root_reaction`|`str` or `list of str`|'🔝'| Emoji to use for the pages to go back to the root : the current page. Please use this only for advanced customization. To go even further, you can specify a list of string, where each string is the emoji to use for each page of the list of pages given. |
+
+**Throws :**
+- `ValueError` : The number of root reactions given does not match the number of pages given.
+
+&nbsp;
+
+##### `content()`
+
+Method used by the Help, to display the content of a Page.
+This method construct the message to send to user as a string and return it. The string contain the message of the page, as well as the message describing each Link of the Page.
+
+```python
+content()
+```
+
+**Returns :**
+- `str` : The content of the message to send to the user when displaying the current page.
+
+&nbsp;
+
+##### `reactions()`
+
+Method used by the Help, to retrieve the list of reactions that the user can use when visualizing the current page, to interact with the Help.
+
+```python
+reactions()
+```
+
+**Returns :**
+- `list of str` : List of reactions that the user can use for this page.
+
+&nbsp;
+
+##### `need_user_input()`
+
+Method used by the Help to know if a user can input something when using this page, or should only use reactions. 
+
+```python
+need_user_input()
+```
+
+**Returns :**
+- `bool` : Return `True` if a MsgLink is associated to this page, `False` otherwise.
+
+&nbsp;
+
+##### `next_link()`
+
+Method used by the Help to access the next Link based on the reaction given. If the reaction is `None`, retrieve the MsgLink. If the reaction is not valid (no link associated to this reaction), `None` is returned. 
+
+```python
+next_link(reaction=None)
+```
+
+|Argument|Type|Default|Description|
+|:------:|:--:|:-----:|-----------|
+|`reaction`|`str`| `None` | Reaction chosen by the user, representing a Link. If `None`, the link returned is a MsgLink. |
+
+**Returns :**
+- `Link` : The next Link to display, based on the reaction of the user, or `None` if the choice of the user is not valid.
