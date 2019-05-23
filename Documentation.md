@@ -231,10 +231,7 @@ Subclass of Link.
 
 |Name|Type|Description|
 |:--:|:--:|---------|
-|`pages`|`list of Page`| List of pages associated to this link. |
-|`description`|`str`| Descripton of this link, to explain to user the effect of this link. |
-|`callbacks`|`list`| List of functions to call when taking this link. |
-|`path`|`int`| Which child page will be displayed. Default to 0 (the first Page of the list). |
+|...|...| ... |
 |`reaction`|`str`| Reaction needed by the link to display the next page. |
 
 &nbsp;
@@ -265,10 +262,7 @@ Subclass of Link.
 
 |Name|Type|Description|
 |:--:|:--:|---------|
-|`pages`|`list of Page`| List of pages associated to this link. |
-|`description`|`str`| Descripton of this link, to explain to user the effect of this link. |
-|`callbacks`|`list`| List of functions to call when taking this link. |
-|`path`|`int`| Which child page will be displayed. Default to 0 (the first Page of the list). |
+|...|...| ... |
 
 &nbsp;
 
@@ -297,10 +291,7 @@ Subclass of Link.
 
 |Name|Type|Description|
 |:--:|:--:|---------|
-|`pages`|`list of Page`| List of pages associated to this link. |
-|`description`|`str`| Descripton of this link, to explain to user the effect of this link. |
-|`callbacks`|`list`| List of functions to call when taking this link. |
-|`path`|`int`| Which child page will be displayed. Default to 0 (the first Page of the list). |
+|...|...| ... |
 
 &nbsp;
 
