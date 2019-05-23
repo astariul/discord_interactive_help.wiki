@@ -299,7 +299,7 @@ def __init__(self, pages, description=None, callbacks=[])
 
 &nbsp;
 
-## `RootLink(Link)`
+## `RootLink (Link)`
 
 Class for the first link of the tree : the root link. 
 Subclass of Link.
