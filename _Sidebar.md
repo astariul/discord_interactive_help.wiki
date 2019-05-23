@@ -5,5 +5,5 @@
 [Documentation](https://github.com/astariul/discord_interactive_help/wiki/Documentation)
 ------
 
-### [Tutorials](https://github.com/astariul/discord_interactive_help/wiki/Tutorials)
+## [Tutorials](https://github.com/astariul/discord_interactive_help/wiki/Tutorials)
 
