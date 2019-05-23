@@ -60,7 +60,7 @@ link(pages, reaction=None, description=None, callbacks=[], user_input=False, is_
 
 |Argument|Type|Default|Description|
 |:------:|:--:|:-----:|-----------|
-|`pages`|`list of Page` or `Page`|  | Pages to associate to this link. |
+|`pages`|`list of Page` or `Page`| **Required** | Pages to associate to this link. |
 |`reaction`|`str`|`None`| Reaction emoji needed by the user to take that link. If `None` is given, use a default reaction (digits 1 ~ 9). |
 |`description`|`str`|`None`| Description of the link, to explain to user where this link will bring him. |
 |`callbacks`|`list`|`[]`| List of functions to call when taking this link. |
@@ -86,7 +86,7 @@ parent_of(pages, parent_reaction='🔙')
 
 |Argument|Type|Default|Description|
 |:------:|:--:|:-----:|-----------|
-|`pages`|`list of Page` or `Page`|  | Given pages will have the current page as a parent. |
+|`pages`|`list of Page` or `Page`| **Required** | Given pages will have the current page as a parent. |
 |`parent_reaction`|`str` or `list of str`|`🔙`| Emoji to use for the pages to go back to their parent : the current page. Please use this only for advanced customization. To go even further, you can specify a list of string, where each string is the emoji to use for each page of the list of pages given. |
 
 **Throws :**
@@ -105,7 +105,7 @@ root_of(pages, parent_reaction='🔝')
 
 |Argument|Type|Default|Description|
 |:------:|:--:|:-----:|-----------|
-|`pages`|`list of Page` or `Page`|  | Given pages will have the current page as root. |
+|`pages`|`list of Page` or `Page`| **Required** | Given pages will have the current page as root. |
 |`root_reaction`|`str` or `list of str`|'🔝'| Emoji to use for the pages to go back to the root : the current page. Please use this only for advanced customization. To go even further, you can specify a list of string, where each string is the emoji to use for each page of the list of pages given. |
 
 **Throws :**
