@@ -2,15 +2,16 @@ Never hesitate to take a look at the sources in case of confusion ! 😉
 
 &nbsp;
 
-- [Page](#Page)
-  - [Attributes](#Attributes)
-  - [Constructor](#page-1)
-  - [link()](#link)
-- [Link](#Link)
-- [ReactLink](#ReactLink)
-- [MsgLink](#MsgLink)
-- [RootLink](#RootLink)
-- [Help](#Help)
+- [`Page`](#-page-)
+    + [Attributes](#attributes)
+      - [`Page()`](#-page---)
+      - [`link()`](#-link---)
+      - [`parent_of()`](#-parent-of---)
+      - [`root_of()`](#-root-of---)
+      - [`content()`](#-content---)
+      - [`reactions()`](#-reactions---)
+      - [`need_user_input()`](#-need-user-input---)
+      - [`next_link()`](#-next-link---)
 
 &nbsp;
 
