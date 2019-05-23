@@ -2,7 +2,16 @@ Never hesitate to take a look at the sources in case of confusion ! 😉
 
 &nbsp;
 
-__TOC__
+- [`Page`](#-page-)
+    + [Attributes](#attributes)
+      - [`Page()`](#-page---)
+      - [`link()`](#-link---)
+      - [`parent_of()`](#-parent-of---)
+      - [`root_of()`](#-root-of---)
+      - [`content()`](#-content---)
+      - [`reactions()`](#-reactions---)
+      - [`need_user_input()`](#-need-user-input---)
+      - [`next_link()`](#-next-link---)
 
 &nbsp;
 
