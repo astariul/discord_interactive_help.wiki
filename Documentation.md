@@ -231,7 +231,10 @@ Subclass of Link.
 
 |Name|Type|Description|
 |:--:|:--:|---------|
-|...|...| ... |
+|`pages`|`list of Page`| List of pages associated to this link. |
+|`description`|`str`| Descripton of this link, to explain to user the effect of this link. |
+|`callbacks`|`list`| List of functions to call when taking this link. |
+|`path`|`int`| Which child page will be displayed. Default to 0 (the first Page of the list). |
 |`reaction`|`str`| Reaction needed by the link to display the next page. |
 
 &nbsp;
@@ -249,4 +252,65 @@ __init__(reaction, pages, description=None, callbacks=[])
 |`reaction`|`str`|**Required**| Reaction needed by the link to display the page. |
 |`pages`|`list of Page` or `Page`|**Required**| List of pages associated to this link. If a single Page is given, it will create the list for you. |
 |`description`|`str`|`None`| Description of this link, to explain to user the effect of this link. |
+|`callbacks`|`list`|`[]`| List of functions to call when taking this link. |
+
+&nbsp;
+
+## `MsgLink (Link)`
+
+Class for link using message from user to navigate to next page. 
+Subclass of Link.
+
+#### Attributes
+
+|Name|Type|Description|
+|:--:|:--:|---------|
+|`pages`|`list of Page`| List of pages associated to this link. |
+|`description`|`str`| Descripton of this link, to explain to user the effect of this link. |
+|`callbacks`|`list`| List of functions to call when taking this link. |
+|`path`|`int`| Which child page will be displayed. Default to 0 (the first Page of the list). |
+
+##### `MsgLink()`
+
+Constructor. Create a MsgLink.
+
+```python
+__init__(pages, description=None, callbacks=[])
+```
+
+|Argument|Type|Default|Description|
+|:------:|:--:|:-----:|-----------|
+|`pages`|`list of Page` or `Page`|**Required**| List of pages associated to this link. If a single Page is given, it will create the list for you. |
+|`description`|`str`|`None`| Description of this link, to explain to user the effect of this link. |
+|`callbacks`|`list`|`[]`| List of functions to call when taking this link. |
+
+&nbsp;
+
+## `RootLink(Link)`
+
+Class for the first link of the tree : the root link. 
+Subclass of Link.
+
+#### Attributes
+
+|Name|Type|Description|
+|:--:|:--:|---------|
+|`pages`|`list of Page`| List of pages associated to this link. |
+|`description`|`str`| Descripton of this link, to explain to user the effect of this link. |
+|`callbacks`|`list`| List of functions to call when taking this link. |
+|`path`|`int`| Which child page will be displayed. Default to 0 (the first Page of the list). |
+
+##### `RootLink()`
+
+Constructor. Create a RootLink.
+
+There is no need of description, because this kind of links can never be described to user.
+
+```python
+__init__(pages, callbacks=[])
+```
+
+|Argument|Type|Default|Description|
+|:------:|:--:|:-----:|-----------|
+|`pages`|`list of Page` or `Page`|**Required**| List of pages associated to this link. If a single Page is given, it will create the list for you. |
 |`callbacks`|`list`|`[]`| List of functions to call when taking this link. |
