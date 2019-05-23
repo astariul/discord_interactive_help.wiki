@@ -219,3 +219,34 @@ page()
 
 **Returns :**
 - `Page` : The page selected by callbacks (or default choice).
+
+&nbsp;
+
+## `ReactLink (Link)`
+
+Class for link using reaction to navigate to next page. 
+Subclass of Link. 
+
+#### Attributes
+
+|Name|Type|Description|
+|:--:|:--:|---------|
+|...|...| ... |
+|`reaction`|`str`| Reaction needed by the link to display the next page. |
+
+&nbsp;
+
+##### `ReactLink()`
+
+Constructor. Create a ReactLink.
+
+```python
+__init__(reaction, pages, description=None, callbacks=[])
+```
+
+|Argument|Type|Default|Description|
+|:------:|:--:|:-----:|-----------|
+|`reaction`|`str`|**Required**| Reaction needed by the link to display the page. |
+|`pages`|`list of Page` or `Page`|**Required**| List of pages associated to this link. If a single Page is given, it will create the list for you. |
+|`description`|`str`|`None`| Description of this link, to explain to user the effect of this link. |
+|`callbacks`|`list`|`[]`| List of functions to call when taking this link. |
