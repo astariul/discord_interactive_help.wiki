@@ -38,7 +38,7 @@ Class representing a page of the help system. A page is displayed to the user, a
 Constructor. All links are set to `None` or empty list.
 
 ```python
-__init__(msg='', sep='\n\n', links_sep='\n')
+def __init__(self, msg='', sep='\n\n', links_sep='\n')
 ```
 
 |Argument|Type|Default|Description|
@@ -55,7 +55,7 @@ Create a link between the current page and the given page(s).
 This method is used to construct the tree. 
 
 ```python
-link(pages, reaction=None, description=None, callbacks=[], user_input=False, is_parent=True, parent_reaction='🔙')
+def link(self, pages, reaction=None, description=None, callbacks=[], user_input=False, is_parent=True, parent_reaction='🔙')
 ```
 
 |Argument|Type|Default|Description|
@@ -81,7 +81,7 @@ Link a list of pages to the current page as a parent.
 This method is used to construct the tree, in order to set specific parent for some pages.
 
 ```python
-parent_of(pages, parent_reaction='🔙')
+def parent_of(self, pages, parent_reaction='🔙')
 ```
 
 |Argument|Type|Default|Description|
@@ -100,7 +100,7 @@ Link a list of pages to the current page as root.
 This method is used to construct the tree, in order to set the root for some pages.
 
 ```python
-root_of(pages, parent_reaction='🔝')
+def root_of(self, pages, root_reaction='🔝')
 ```
 
 |Argument|Type|Default|Description|
@@ -119,7 +119,7 @@ Method used by the Help, to display the content of a Page.
 This method construct the message to send to user as a string and return it. The string contain the message of the page, as well as the message describing each Link of the Page.
 
 ```python
-content()
+def content(self)
 ```
 
 **Returns :**
@@ -132,7 +132,7 @@ content()
 Method used by the Help, to retrieve the list of reactions that the user can use when visualizing the current page, to interact with the Help.
 
 ```python
-reactions()
+def reactions(self)
 ```
 
 **Returns :**
@@ -145,7 +145,7 @@ reactions()
 Method used by the Help to know if a user can input something when using this page, or should only use reactions. 
 
 ```python
-need_user_input()
+def need_user_input(self)
 ```
 
 **Returns :**
@@ -158,7 +158,7 @@ need_user_input()
 Method used by the Help to access the next Link based on the reaction given. If the reaction is `None`, retrieve the MsgLink. If the reaction is not valid (no link associated to this reaction), `None` is returned. 
 
 ```python
-next_link(reaction=None)
+def next_link(self, reaction=None)
 ```
 
 |Argument|Type|Default|Description|
@@ -197,7 +197,7 @@ By default, if callbacks don't change this behavior, the first page of the list 
 Constructor. Create a Link. Default path is 0.
 
 ```python
-__init__(pages, description=None, callbacks=[])
+def __init__(self, pages, description=None, callbacks=[])
 ```
 
 |Argument|Type|Default|Description|
@@ -214,7 +214,7 @@ Method called by the Help, after calling the callbacks.
 So the path was updated (or not) to select the right page, and this method return the appropriate page.
 
 ```python
-page()
+def page(self)
 ```
 
 **Returns :**
@@ -241,7 +241,7 @@ Subclass of Link.
 Constructor. Create a ReactLink.
 
 ```python
-__init__(reaction, pages, description=None, callbacks=[])
+def __init__(self, reaction, pages, description=None, callbacks=[])
 ```
 
 |Argument|Type|Default|Description|
@@ -271,7 +271,7 @@ Subclass of Link.
 Constructor. Create a MsgLink.
 
 ```python
-__init__(pages, description=None, callbacks=[])
+def __init__(self, pages, description=None, callbacks=[])
 ```
 
 |Argument|Type|Default|Description|
@@ -302,10 +302,60 @@ Constructor. Create a RootLink.
 There is no need of description, because this kind of links can never be described to user.
 
 ```python
-__init__(pages, callbacks=[])
+def __init__(self, pages, callbacks=[])
 ```
 
 |Argument|Type|Default|Description|
 |:------:|:--:|:-----:|-----------|
 |`pages`|`list of Page` or `Page`|**Required**| List of pages associated to this link. If a single Page is given, it will create the list for you. |
 |`callbacks`|`list`|`[]`| List of functions to call when taking this link. |
+
+&nbsp;
+
+## `Help`
+
+Class representing the whole Help system. It's through this class that you can display the help system, and interact with the user.
+
+#### Attributes
+
+|Name|Type|Description|
+|:--:|:--:|---------|
+|`client`|`Discord.Client`| Client Discord (from the python Discord API) used to send message, react, etc... |
+|`tree`|`RootLink`| First link of the tree, representing the whole help system. |
+|`quit_react`|`str`| Reaction used to leave the help system. |
+
+&nbsp;
+
+##### `Help()`
+
+Constructor. Create a the Help object. It also creates the RootLink as starting point. 
+
+```python
+def __init__(self, client, pages, callbacks=[], quit_react='❌')
+```
+
+|Argument|Type|Default|Description|
+|:------:|:--:|:-----:|-----------|
+|`client`|`Discord.Client`|**Required**| Discord client used to send message, react, etc... |
+|`pages`|`list of Page` or `Page`|**Required**| List of pages representing the starting point of the help system. |
+|`callbacks`|`list`|`[]`| List of functions to call when taking this link. |
+|`quit_react`|`str`|`'❌'`| Reaction used to leave the help system. |
+
+&nbsp;
+
+##### `display()`
+
+Main function of the object : when a user request help, simply call this function.
+It will display the first message of the help system, and then wait the user to react. Depending on the reaction, it will display the next page, etc...
+
+It finishes when the user quit the help system.
+
+Note : This function is asynchronous. Be sure to call it like this : `await h.display(...)` 
+
+```python
+async def display(self, member)
+```
+
+|Argument|Type|Default|Description|
+|:------:|:--:|:-----:|-----------|
+|`member`|`Discord.Member`|**Required**| Discord member who requested help. Help will be displayed as a private message to him. You can obtain the member from a message like this : `member = message.author` |
