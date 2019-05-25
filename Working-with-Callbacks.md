@@ -23,8 +23,6 @@ where :
 |`member`|`Discord.Member`| This is the member using the help system. |
 |`prev_input`|`list of Discord.Message`| List of messages previously inputted by the user. If user didn't input anything, this list is empty. |
 
----
-
 Note : your callback should be asynchronous.
 
 ### Update the content of the next page
