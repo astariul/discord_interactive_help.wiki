@@ -3,7 +3,7 @@ Callbacks allow you to do 2 things :
 1. Updating the content of the next page, to display dynamic information.
 2. Choose a path between several pages.
 
-Let's see them in details
+Let's see them in details.
 
 ---
 
