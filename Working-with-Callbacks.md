@@ -80,4 +80,6 @@ async def reversed(link, member, prev_input):
 
 `prev_input` is the list of all previous inputs by the user.
 
+---
+
 **Important note :** In the Repl.it example, several inputs are recorded before a callback is used. It's completely possible to do it, but be careful ! If your user come back to previous page and enter again a message, this will be recorded as a new input ! So instead of having 2 messages, you will have 3 ! To avoid that, just don't build a parent link between the 2 inputs. So you are sure that the last 2 inputs are the one you want.
