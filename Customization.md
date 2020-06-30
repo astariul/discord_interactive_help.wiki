@@ -84,4 +84,4 @@ page_help = Page('message', embed=False)
 
 ---
 
-If you need to customize your display further, you can always subclass [`Page`](https://github.com/astariul/discord_interactive_help/wiki/Documentation#page) and redefined [`get_message()`](https://github.com/astariul/discord_interactive_help/wiki/Documentation#get_message) or [`get_embed()`](https://github.com/astariul/discord_interactive_help/wiki/Documentation#get_embed).
+If you need to customize your display further, you can always subclass [`Page`](https://github.com/astariul/discord_interactive_help/wiki/Documentation#page) and redefine [`get_message()`](https://github.com/astariul/discord_interactive_help/wiki/Documentation#get_message) or [`get_embed()`](https://github.com/astariul/discord_interactive_help/wiki/Documentation#get_embed).
