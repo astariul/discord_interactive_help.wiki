@@ -8,7 +8,8 @@ Never hesitate to take a look at the sources in case of confusion ! 😉
     + [`link()`](#link)
     + [`parent_of()`](#parent_of)
     + [`root_of()`](#root_of)
-    + [`content()`](#content)
+    + [`get_message()`](#get_message)
+    + [`get_embed()`](#get_embed)
     + [`reactions()`](#reactions)
     + [`need_user_input()`](#need_user_input)
     + [`next_link()`](#next_link)
@@ -47,6 +48,8 @@ Class representing a page of the help system. A page is displayed to the user, a
 |`root`|`Link`| Link to the root page. |
 |`sep`|`str`| String used to separate the message and the links description. Used only for formatting messages to send to user. |
 |`links_sep`|`str`| String used to separate each link description. Used only for formatting messages to send to user. |
+|`type`|`PageType`| Type of the page. Can be `PageType.MESSAGE` or `PageType.EMBED`. |
+|`embed_kwargs`|`dict`| Others keywords arguments, used to initialize the `Embed` for display. Only used if the type of the page is `PageType.EMBED`. |
 
 &nbsp;
 
@@ -63,6 +66,8 @@ def __init__(self, msg='', sep='\n\n', links_sep='\n')
 |`msg`|`str`|`''`| Message to send to user when displaying this page. |
 |`sep`|`str`|`'\n\n'`| String used to separate the message and the links description while formatting the message to send. |
 |`links_sep`|`str`|`'\n'`| String used to separate each links description while formatting the message to send. |
+|`embed`|`bool`|`'\n'`| If set to `True`, create a page of type `PageType.EMBED`, if `False` the page type is `PageType.MESSAGE`. Defaults to `True`. |
+|`embed_kwargs`|`dict`|`{}`| Others keywords arguments, used to initialize the `Embed` for display. Only used if the type of the page is `PageType.EMBED`. |
 
 &nbsp;
 
@@ -130,17 +135,34 @@ def root_of(self, pages, root_reaction='🔝')
 
 &nbsp;
 
-##### `content()`
+##### `get_message()`
 
-Method used by the Help, to display the content of a Page.
-This method construct the message to send to user as a string and return it. The string contain the message of the page, as well as the message describing each Link of the Page.
+This method is called by the Help if the page is a `PageType.MESSAGE`.  
+It returns the formatted content of the Page as a string.
+This will display the main message of the Page, as well as the message describing each Link of the Page.  
+This method simply construct the string to send to the channel.
 
 ```python
-def content(self)
+def get_message(self)
 ```
 
 **Returns :**
-- `str` : The content of the message to send to the user when displaying the current page.
+- `str` : The content to display to user.
+
+&nbsp;
+
+##### `get_embed()`
+
+This method is called by the Help if the page is a `PageType.EMBED`.  
+It returns an `Embed` object, representing the formatted page.
+This will display the main message of the Page, as well as the message describing each Link of the Page.
+
+```python
+def get_embed(self)
+```
+
+**Returns :**
+- `Embed` : Embed to display to user.
 
 &nbsp;
 
