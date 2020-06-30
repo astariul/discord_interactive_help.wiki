@@ -13,6 +13,7 @@ Never hesitate to take a look at the sources in case of confusion ! 😉
     + [`reactions()`](#reactions)
     + [`need_user_input()`](#need_user_input)
     + [`next_link()`](#next_link)
+- [`PageType`](#pagetype)
 - [`Link`](#link-1)
     + [Attributes](#attributes-1)
     + [`Link()`](#link-2)
@@ -206,6 +207,15 @@ def next_link(self, reaction=None)
 
 **Returns :**
 - `Link` : The next Link to display, based on the reaction of the user, or `None` if the choice of the user is not valid.
+
+&nbsp;
+
+## `PageType`
+
+Enum representing the existing type of page. The type of a page define how this page will be displayed.
+
+* `PageType.MESSAGE`
+* `PageType.EMBED`
 
 &nbsp;
 
